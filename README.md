@@ -52,7 +52,7 @@ An end-to-end Business Intelligence and SQL analytics project examining multi-do
 - **Question:** For any flagged or benchmarked hospital, how does its score compare against state peers across every individual readmission and complication/mortality measure?
 - **Answer:** Drilling through by `Facility_ID` (e.g., **HOSPITAL PAVIA CAGUAS**, `400120`) exposes a hierarchical domain-and-measure audit matrix comparing `Avg Numeric Score` against `Peer Avg Score (State)` with conditional red/teal variance shading. Across populated measures, the facility records **-11.17** overall variance in **30-Day Unplanned Readmissions** (`22.94` vs. `11.77` state peer average) and **-12.06** in **Complications & Mortality** (`19.20` vs. `7.14` state peer average), led by unfavorable gaps in stroke mortality (`-13.96`), hybrid hospital-wide readmissions (`-8.53`), and hybrid mortality (`-8.26`)[cite: 15].
 
-![Facility Drillthrough Audit]([image_83473f.jpg](Screenshot%202026-12-15%20175340.png)
+![Facility Drillthrough Audit](Screenshot%202026-12-15%20175340.png)
 
 ---
 
