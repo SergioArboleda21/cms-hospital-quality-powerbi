@@ -2,13 +2,14 @@
 
 An end-to-end Business Intelligence and SQL analytics project examining multi-domain hospital quality risk, emergency department front-door speed vs. inpatient/psychiatric bed-boarding bottlenecks, 30-day unplanned readmissions vs. patient experience (HCAHPS), and facility-level peer variance across public Centers for Medicare & Medicaid Services (CMS) hospital performance data[cite: 15, 16, 17, 18].
 
-> **Interactive Report:** [Download the Power BI Report (.pbix)](https://github.com/SergioArboleda21/cms-hospital-quality-powerbi/releases/download/v1.0/Project2.pbix)
+> **Interactive Report:** [Download the Power BI Report (.pbix)](https://github.com/SergioArboleda21/cms-hospital-quality-powerbi/releases/download/v1.0/Project2.pbix)  
+> **SQL Pipeline Script:** [View T-SQL Transformation & QA Script (`SQLQuery1.sql`)](SQLQuery1.sql)[cite: 24, 25]
 
 ---
 
 ## Data Source
 
-- **Dataset:** Centers for Medicare & Medicaid Services (CMS) Hospital Quality & Care Compare Public Datasets — national hospital directory (`clean vw_hospital_general`), clinical measure metadata (`dw Dim_Measure`), and facility-level performance benchmarks (`dw vw_fact_hospital_performance`) covering Complications & Mortality, 30-Day Unplanned Readmissions, Emergency Department Throughput (`OP_18a` / `OP_18b`), and HCAHPS Patient Experience[cite: 1, 16, 17, 18].
+- **Dataset:** Centers for Medicare & Medicaid Services (CMS) Hospital Quality & Care Compare Public Datasets in `[Project2].[dbo]` — `[Hospital_General_Information_2]`, `[Timely_and_Effective_Care-Hospital]`, `[Unplanned_Hospital_Visits-Hospital]`, `[Complications_and_Deaths-Hospital]`, and `[HCAHPS-Hospital]`[cite: 24].
 
 ---
 
@@ -22,7 +23,10 @@ An end-to-end Business Intelligence and SQL analytics project examining multi-do
 
 ## Architecture & Tech Stack
 
-- **SQL Data Engineering (T-SQL / SSMS):** Staged raw CMS hospital and clinical quality files, standardized `Facility_ID` keys to prevent duplicate facility-name collisions, and engineered star-schema dimension and fact views (`clean vw_hospital_general`, `dw Dim_Measure`, `dw vw_fact_hospital_performance`) with data quality and completeness checks[cite: 1, 16, 17, 18].
+- **SQL Data Engineering (`SQLQuery1.sql` / T-SQL):**
+  - Creates `clean` and `dw` schemas on `Project2` and inspects column metadata across all five raw CMS tables (`sys.tables`, `sys.columns`, `sys.types`)[cite: 24, 25].
+  - Builds modular cleaning views (`clean.vw_hospital_general`, `clean.vw_timely_effective_care`, `clean.vw_unplanned_visits`, `clean.vw_complications_deaths`, `clean.vw_hcahps`) using `LTRIM`/`RTRIM`, `UPPER`, `NULLIF` sentinel cleanup (`'Not Available'`, `'Not Applicable'`, `'NULL'`, `''`), `TRY_CAST`, `COALESCE` fallback across HCAHPS score columns, and `Is_Score_Available` / `Is_Star_Rating_Available` flags[cite: 24].
+  - Unifies all four clinical domains into `dw.vw_fact_hospital_performance` via `UNION ALL`, populates `dw.Dim_Measure` with `Lower is Better` vs. `Higher is Better` directionality rules, and runs row-count integrity and completeness audits by `Hospital_Type` and `Clinical_Domain`[cite: 24].
 - **Semantic Model & DAX:** Organized KPIs and diagnostic calculations into dedicated measure groups (`1 ED Throughput vs. Boarding Bottleneck`, `2 Peer Benchmark & Variance`, `3 Direction-Aware Peer Ranking`, and `4 Systemic Multi-Domain Underperformance`), using `REMOVEFILTERS` on `HCAHPS Experience Score (X)` so single-measure readmission slicing does not blank out patient experience coordinates[cite: 4, 5, 17].
 - **Power BI Reporting:** Designed a 4-page interactive report featuring synced global slicers (`Hospital Type`, `Overall Rating`, `State`), single-select `Measure_Name` filtering, quadrant reference lines, conditional variance formatting, and a hidden `Facility_ID` drillthrough audit page[cite: 15, 16, 17, 18].
 
@@ -71,10 +75,8 @@ An end-to-end Business Intelligence and SQL analytics project examining multi-do
 cms-hospital-quality-powerbi/
 ├── README.md
 ├── LICENSE
-├── sql/
-│   └── Project.sql
-└── images/
-    ├── Project2-images-0.jpg
-    ├── Project2-images-1.jpg
-    ├── Project2-images-2.jpg
-    └── image_83473f.jpg
+├── SQLQuery1.sql
+├── Project2-images-0.jpg
+├── Project2-images-1.jpg
+├── Project2-images-2.jpg
+└── Screenshot 2026-12-15 175340.png
