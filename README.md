@@ -37,4 +37,44 @@ An end-to-end Business Intelligence and SQL analytics project examining multi-do
 ![Executive Overview](Project2-images-0.jpg)
 
 ### 2. ER Throughput & Boarding — Isolating Front-Door Care Speed from Bed-Holding Delays
-- **
+- **Question:** How much of total emergency department stay time is driven by routine clinical care versus inpatient/psychiatric bed-boarding delays, and how do Acute Care and Critical Access hospitals differ?
+- **Answer:** Nationally, **ED Median Stay All (`OP_18a`)** averages **162.82 minutes** compared to **156.86 minutes** for **ED Median Stay Routine (`OP_18b`)**, leaving a **5.97-minute** average **ED Boarding Gap**. Quadrant analysis shows **Critical Access Hospitals** clustering in the fast-throughput, low-boarding quadrant, whereas **Acute Care Hospitals** drive upper-quadrant bottlenecks—such as facility `251302` (**126 min** boarding gap vs. **173 min** routine stay) and `190005` (**41 min** boarding gap + **340 min** routine stay)—separating downstream bed-capacity delays from front-door intake congestion[cite: 16].
+
+![ER Throughput & Boarding](Project2-images-1.jpg)
+
+### 3. Readmissions & Patient Experience — HCAHPS Correlation & State-Peer Variance Leaders
+- **Question:** Do higher patient experience (HCAHPS) scores reliably translate into lower 30-day unplanned readmission scores for specific conditions, and which hospitals outperform their state peers most strongly?
+- **Answer:** Filtering to **Heart Failure (HF) 30-Day Readmission Rate** shows a nearly flat, slightly negative trend line between `HCAHPS Experience Score (X)` and readmission scores across a wide vertical spread—demonstrating that strong patient communication alone does not eliminate readmission risk without targeted clinical discharge transitions. Meanwhile, state-peer variance benchmarking isolates top favorable performers such as `400120` (**+7.9**), `230017` (**+7.0**), `400118` (**+6.8**), `330399` (**+6.2**), and `390009` (**+6.1**)[cite: 17].
+
+![Readmissions & Patient Experience](Project2-images-2.jpg)
+
+### 4. Facility Drillthrough Audit — Measure-Level Root-Cause & State Peer Benchmarking
+- **Question:** For any flagged or benchmarked hospital, how does its score compare against state peers across every individual readmission and complication/mortality measure?
+- **Answer:** Drilling through by `Facility_ID` (e.g., **HOSPITAL PAVIA CAGUAS**, `400120`) exposes a hierarchical domain-and-measure audit matrix comparing `Avg Numeric Score` against `Peer Avg Score (State)` with conditional red/teal variance shading. Across populated measures, the facility records **-11.17** overall variance in **30-Day Unplanned Readmissions** (`22.94` vs. `11.77` state peer average) and **-12.06** in **Complications & Mortality** (`19.20` vs. `7.14` state peer average), led by unfavorable gaps in stroke mortality (`-13.96`), hybrid hospital-wide readmissions (`-8.53`), and hybrid mortality (`-8.26`)[cite: 15].
+
+![Facility Drillthrough Audit](image_83473f.jpg)
+
+---
+
+## Recommended Actions (Act Phase)
+
+- **Triage Multi-Domain Watchlist Facilities First:** Focus clinical quality audits on the **28** multi-domain laggard facilities and **Complications & Mortality** measures (**711** worse-than-national flags), using **Page 4** drillthrough to target specific high-variance procedures and mortality indicators[cite: 15, 18].
+- **Match Operational Fixes to ED Quadrant Profiles:** Deploy inpatient discharge and psychiatric bed-placement workflows at high-boarding acute care outliers (`ED Boarding Gap (Min)` > **5.97 min**) rather than applying generic front-door triage changes where `OP_18b` speed is already strong[cite: 16].
+- **Pair HCAHPS Initiatives with Clinical Care Transitions:** Combine patient communication improvements with structured medication reconciliation and early post-discharge follow-up for heart failure, pneumonia, and COPD cohorts, benchmarking top state-peer variance facilities[cite: 15, 17].
+- **Close Reporting Completeness Gaps:** Track improvements from the **64.5%** reporting completeness baseline alongside clinical variance metrics in each subsequent CMS data release[cite: 18].
+
+---
+
+## Repository Structure
+
+```text
+cms-hospital-quality-powerbi/
+├── README.md
+├── LICENSE
+├── sql/
+│   └── Project.sql
+└── images/
+    ├── Project2-images-0.jpg
+    ├── Project2-images-1.jpg
+    ├── Project2-images-2.jpg
+    └── image_83473f.jpg
